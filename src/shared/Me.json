@@ -5,6 +5,13 @@
         {"id":1, "socialname":"Github", "sociallogo":"/src/images/githubIcon.png" ,"sociallink":"https://github.com/isahrwx" },
         {"id":2, "socialname":"youtube", "sociallogo":"/src/images/youtubeIcon.png","sociallink":"https://www.youtube.com/@logicallearn_team"},
         {"id":3, "socialname":"instagram", "sociallogo":"/src/images/instagramIcon.png","sociallink":"https://instagram.com/logicallearn_team"}
+    ],
+    "skills":[
+        {"id":1 , "skilname":"HTML" , "logo":"/src/images/HTMLicon.png"},
+        {"id":2 , "skilname":"CSS" , "logo":"/src/images/CSSicon.png"},
+        {"id":3 , "skilname":"Javacript" , "logo":"/src/images/JSicon.png"},
+        {"id":4 , "skilname":"React.js" , "logo":"/src/images/REACTicon.png"},
+        {"id":5 , "skilname":"Next.js" , "logo":"/src/images/NEXTicon.png"}
     ]
     
 
