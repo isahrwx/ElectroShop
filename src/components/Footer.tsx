@@ -20,7 +20,9 @@ const Footer = () => {
                 </div>
                 <div className="bottom-footer flex border-t p-8 border-t-gray-500">
                     <div className="left-box w-1/3  flex flex-col gap-5">
+                       <Link to="/">
                         <img src={logo} className="w-50" alt="" />
+                       </Link>
                         <p className="text-white text-justify ">Hi, I'm Sahra! ElectroShop is my personal practice project, built as part of my web development journey. I'd really appreciate your support! Follow me on social media.  </p>
 
                     </div>
