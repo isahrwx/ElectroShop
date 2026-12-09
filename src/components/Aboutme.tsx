@@ -1,8 +1,8 @@
 import "../styles/AboutMe.css";
 import aboutme from "../shared/Me.json";
+import { useNavigate } from "react-router-dom";
 const Aboutme = () => {
-    console.log(aboutme);
-    
+const navigate=useNavigate()  ;  
   return (
     <div >
       <div className="about-container flex justify-start w-full h-100">
@@ -33,6 +33,9 @@ const Aboutme = () => {
       <h5 className="text-blue-950 font-bold"> {item.skilname}</h5>
     </div>)}
     </div>
+</div>
+<div className="w-full flex justify-center items-center bg-blue-950 text-white py-2">
+<button className="font-bold text-lg" onClick={()=>navigate(-1)}>back</button>
 </div>
     </div>
   )

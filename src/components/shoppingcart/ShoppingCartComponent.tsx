@@ -2,11 +2,13 @@
 import ShoppingCartItem from "./ShoppingCartItem";
 import { useDispatch, useSelector } from "react-redux";
 import { clear,checkout } from "../../redux/cartSlice";
+import { useNavigate } from "react-router-dom";
 
 const ShoppingCartComponent = () => {
     const dispatch = useDispatch();
     const state= useSelector((state)=>state.cart.selectedItems);
     const total=useSelector((state)=>state.cart.total);
+    const navigate=useNavigate();
 
 
 
@@ -18,6 +20,7 @@ const ShoppingCartComponent = () => {
                     <div className="cart-items-box ">
                         {state.map(item => <ShoppingCartItem key={`${item.id}-${item.categories}`} selecteditemData={item} />)}
                     </div>
+                                {state.length===0 &&  <h2 className="text-2xl text-blue-950">product not found!</h2>}
                 </div>
                 <div className="right-box w-2/5">
                     <div className="h-full your-invoice w-full">
@@ -47,6 +50,9 @@ const ShoppingCartComponent = () => {
                     </div>
                 </div>
             </div>
+            <div className="w-full flex justify-center items-center bg-blue-950 text-white py-2">
+<button className="font-bold text-lg" onClick={()=>navigate(-1)}>back</button>
+</div>
         </div>
     )
 }
