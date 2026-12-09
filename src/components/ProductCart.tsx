@@ -33,11 +33,11 @@ const quantity=selectedProduct?.quantity || 0;
               : <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(addItem(productData))} >Add To Cart</button>
             }
             <span className="text-blue-500">{quantity>0 && quantity }</span>
-            {
-              quantity === 1 && <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(removeItem(productData))} ><Trash size={16}/></button>
-            }
            {
              quantity >1 && <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(decrease(productData))} >-</button>
+            }
+            {
+              quantity >0 && <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(removeItem(productData))} ><Trash size={16}/></button>
             }
           </div>
           

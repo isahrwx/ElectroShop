@@ -30,6 +30,7 @@ const Footer = () => {
                         <h2 className="text-xl text-white font-bold">Quick Links</h2>
                         <Link className="text-blue-50 hover:text-blue-400 text-lg border-b border-b-blue-500 my-2" to="/">Home</Link>
                         <Link className="text-blue-50 hover:text-blue-400 text-lg border-b border-b-blue-500 my-2" to="/categorys">Categories</Link>
+                        <Link className="text-blue-500 hover:text-blue-400 text-lg border-b border-b-blue-500 my-2" to="/aboutme">About Me</Link>
                     </div>
                     <div className="right-box w-1/3 flex items-center  gap-6 flex-col ">
                         <h2 className="text-xl text-white font-bold">Social Links</h2>
