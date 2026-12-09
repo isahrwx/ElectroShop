@@ -1,16 +1,17 @@
-import { useContext } from "react";
 import { Link } from "react-router-dom";
-import { CartContext } from "../contexts/CartContextProvider";
-import { isInCart , quantityCount } from "../shared/Helper"
 import { Trash } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
+import { addItem, decrease, increase, removeItem } from "../redux/cartSlice";
 
 const ProductCart = (props) => {
 
   const productData = props.productData;
 
   const { id, Producttitle, image, altdescription, price, categories,  brand } = productData;
-  const { state, dispatch } = useContext(CartContext);
-
+const dispatch = useDispatch();
+const state=useSelector((state)=>state.cart.selectedItems);
+const selectedProduct=state.find(item=>item.id=== id && item.categories=== categories);
+const quantity=selectedProduct?.quantity || 0;
   return (
     <div className="w-60 rounded-2xl m-6 shadow-lg hover:shadow-gray-400 transition-all duration-75" >
       <img src={image} alt={altdescription} className="rounded-t-2xl w-full h-60" />
@@ -27,16 +28,16 @@ const ProductCart = (props) => {
           <Link to={`/categorys/${categories}/${id}`} className="text-blue-500 px-3 rounded-sm ">Details</Link>
 
           <div className="flex flex-row-reverse gap-2">
-            {isInCart(state, id,categories)
-              ? <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch({ type: "INCREASE", payload: productData })} >+</button>
-              : <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch({ type: "ADD_ITEM", payload: productData })} >Add To Cart</button>
+            {selectedProduct
+              ? <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(increase(productData))} >+</button>
+              : <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(addItem(productData))} >Add To Cart</button>
             }
-            <span className="text-blue-500">{quantityCount(state , id ,categories)>0 && quantityCount(state , id ,categories) }</span>
+            <span className="text-blue-500">{quantity>0 && quantity }</span>
             {
-              quantityCount(state , id,categories ) === 1 && <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch({ type: "REMOVE_ITEM", payload: productData })} ><Trash size={16}/></button>
+              quantity === 1 && <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(removeItem(productData))} ><Trash size={16}/></button>
             }
            {
-             quantityCount(state , id ,categories) >1 && <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch({ type: "DECREASE", payload: productData })} >-</button>
+             quantity >1 && <button className="bg-blue-500 px-3 rounded-sm text-white hover:bg-blue-900" onClick={() => dispatch(decrease(productData))} >-</button>
             }
           </div>
           

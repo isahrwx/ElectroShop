@@ -1,11 +1,12 @@
-import { useContext } from "react"
-import { CartContext } from "../../contexts/CartContextProvider"
+
 import ShoppingCartItem from "./ShoppingCartItem";
+import { useDispatch, useSelector } from "react-redux";
+import { clear,checkout } from "../../redux/cartSlice";
 
 const ShoppingCartComponent = () => {
-    const { state, dispatch } = useContext(CartContext);
-    const { selectedItems, total } = state;
-    console.log(total);
+    const dispatch = useDispatch();
+    const state= useSelector((state)=>state.cart.selectedItems);
+    const total=useSelector((state)=>state.cart.total);
 
 
 
@@ -15,7 +16,7 @@ const ShoppingCartComponent = () => {
             <div className="shopping-cart-container p-6 flex w-full">
                 <div className="left-box w-3/5 px-4">
                     <div className="cart-items-box ">
-                        {selectedItems.map(item => <ShoppingCartItem key={`${item.id}-${item.categories}`} selecteditemData={item} />)}
+                        {state.map(item => <ShoppingCartItem key={`${item.id}-${item.categories}`} selecteditemData={item} />)}
                     </div>
                 </div>
                 <div className="right-box w-2/5">
@@ -23,11 +24,10 @@ const ShoppingCartComponent = () => {
                         <h3 className="text-lg font-bold text-blue-950 border-b p-2 mx-6">your Invoice</h3>
                         <div className="total-box">
                             <div className="cart-items-box w-full p-3  ">
-                                {selectedItems.map(item =>
-                                    <div className="flex bg-blue-900 text-white gap-1 my-3 p-1 rounded-full h-20">
+                                {state.map(item =>
+                                    <div key={`${item.id}-${item.categories}`} className="flex bg-blue-900 text-white gap-1 my-3 p-1 rounded-full h-20">
                                         <img src={item.image} className="w-20 rounded-l-full" alt="" />
-                                        <div className="content flex flex-col px-2 justify-center
-                    "><h3 className=" text-lg">{item.Producttitle}</h3>
+                                        <div className="content flex flex-col px-2 justify-center"><h3 className=" text-lg">{item.Producttitle}</h3>
                                             <span className="flex justify-between"> <h4 className="text-green-500 font-bold">{item.price}$</h4>
                                                 <h4 className="text-white">x{item.quantity}</h4></span>
                                         </div>
@@ -36,8 +36,8 @@ const ShoppingCartComponent = () => {
                             <span className="flex border-b border-b-blue-900 justify-between items-center">
                                 <h3 className=" text-lg font-bold   flex  text-blue-900 p-3 "> total:  {total}$</h3>
                                 <div className="btns flex gap-2">
-                                    <button className="text-white bg-blue-900 h-fit py-1 px-2 rounded-sm" onClick={() => dispatch({ type: "CLEAR", payload: state })}>Clear Cart</button>
-                                    <button className="text-white bg-blue-900 h-fit py-1 px-2 rounded-sm" onClick={() => dispatch({ type: "CHECKOUT", payload: state })}>Checkout</button>
+                                    <button className="text-white bg-blue-900 h-fit py-1 px-2 rounded-sm" onClick={() => dispatch(clear())}>Clear Cart</button>
+                                    <button className="text-white bg-blue-900 h-fit py-1 px-2 rounded-sm" onClick={() => dispatch(checkout())}>Checkout</button>
 
                                 </div>
 

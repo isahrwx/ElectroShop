@@ -1,15 +1,14 @@
-import { useContext } from "react";
-import { CartContext } from "../../contexts/CartContextProvider";
 import { Trash } from "lucide-react";
+import { useDispatch } from "react-redux";
+import { decrease, increase, removeItem } from "../../redux/cartSlice";
 
 
 
 const ShoppingCartItem = ({ selecteditemData }) => {
 
     const myProduct = selecteditemData;
-    console.log(myProduct);
     const { Producttitle, brand, categories, id, image, price, quantity } = myProduct;
-    const {dispatch} = useContext(CartContext);
+    const dispatch = useDispatch();
     
     
     return (
@@ -31,16 +30,16 @@ const ShoppingCartItem = ({ selecteditemData }) => {
 
                    <div className="flex gap-1 items-stretch">
                     
-                    {quantity === 1 &&  <button className="bg-blue-900 text-white px-2 py-1" onClick={()=> dispatch({type:"REMOVE_ITEM" ,payload:myProduct})}>
+                    {quantity >0 &&  <button className="bg-blue-900 text-white px-2 py-1" onClick={()=> dispatch(removeItem(myProduct))}>
                     <Trash color="white" size={15} />
                     </button> }
 
-                     {quantity > 1 &&  <button className="bg-blue-900 text-white px-2 py-1" onClick={()=> dispatch({type:"DECREASE" ,payload:myProduct})}>
+                     {quantity > 1 &&  <button className="bg-blue-900 text-white px-2 py-1" onClick={()=> dispatch(decrease(myProduct))}>
                     -
                     </button> }
                     <span className="text-blue-500 flex items-center">{quantity}</span>
 
-                    {quantity > 0 &&  <button className="bg-blue-900 text-white px-2 py-1" onClick={()=> dispatch({type:"INCREASE" ,payload:myProduct})}>
+                    {quantity > 0 &&  <button className="bg-blue-900 text-white px-2 py-1" onClick={()=> dispatch(increase(myProduct))}>
                     +
                     </button>  }
 

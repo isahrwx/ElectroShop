@@ -1,10 +1,19 @@
 import { useParams } from "react-router-dom"
 import productData from "../shared/productData.json";
+import { useDispatch, useSelector } from "react-redux";
+import { addItem, decrease, increase ,removeItem} from "../redux/cartSlice";
+import { Trash } from "lucide-react";
 const ProductDetails = () => {
     const { title, id } = useParams();
     const products = productData[title];
     const indexP = id - 1;
     const product = products[indexP]
+    const dispatch = useDispatch();
+    const selectedProduct = useSelector((state)=>state.cart.selectedItems.find(item=>item.id === product.id && item.categories === product.categories));
+    const quantity=selectedProduct?.quantity || 0;
+
+    console.log(product);
+    
     const {Producttitle, description, image, altdescription, price, categories, color, brand} = product;
     
 
@@ -29,6 +38,14 @@ const ProductDetails = () => {
                     {color.map(scolor=> <div className={`w-10 h-4`} style={{background:scolor}}></div>)}
 
                 </div>
+               <div className="flex w-fit px-4 py-1 gap-2 items-center">
+                {quantity>0 && <button className="bg-blue-950 px-2 py-1 h-8 flex justify-center items-center text-white " onClick={()=>dispatch(removeItem(product))}><Trash size={20} /></button>}
+                {quantity>1 && <button className="bg-blue-950 px-2 py-1 h-8 flex justify-center items-center text-white " onClick={()=>dispatch(decrease(product))}>-</button>}
+                {quantity>0 && <span className="text-blue-950">{quantity}</span>}
+                 {quantity>0 && <button className="bg-blue-950 px-2 py-1 h-8 flex justify-center items-center text-white " onClick={()=>dispatch(increase(product))}>+</button>}
+                {quantity==0 && <button className="bg-blue-950 px-2 py-1 h-8 flex justify-center items-center text-white " onClick={()=>dispatch(addItem(product))}>Add To Cart</button>}
+               </div>
+
            </div>
         </div>
     )

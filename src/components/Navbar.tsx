@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
 import logo from "../images/ElectroShopLogo.png";
 import { Search, ShoppingCart } from "lucide-react";
-import { useContext } from "react";
-import { CartContext } from "../contexts/CartContextProvider";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
-  const {state} = useContext(CartContext);
-  const {itemCounter} = state;
+  const itemCounter=useSelector((state)=>state.cart.itemCounter);
 
   
  
